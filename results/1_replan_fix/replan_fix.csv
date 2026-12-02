@@ -1,0 +1,4 @@
+solver,samples,iters,topk,horizon,receding,amp,cost_any_step,seed,episodes,predictor_calls,success,decisions,sec_per_decision,J_per_decision
+CEMSolver,300,30,30,5,5,False,False,41,50,45000,88.0,59,1.3170584745764815,90.84962711864353
+CEMSolver,300,30,30,5,1,False,True,41,50,45000,96.0,192,1.3490025276042463,90.82801041666637
+CEMSolver,300,30,30,5,5,False,True,41,50,45000,92.0,55,1.3222736636364558,91.11156363636361

@@ -1,0 +1,20 @@
+# Rebuild every figure, number and table from results/ on CPU, and run the rule tests.
+# Fails if a generated number no longer matches the CSVs it comes from.
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10", cache: pip}
+      - run: pip install -r requirements-figures.txt
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python figures/make_figures.py
+      - run: python figures/make_hero.py
+      - run: python tools/make_numbers.py
+      - run: python figures/make_page.py
+      - run: pytest tests -q
+      - name: generated numbers match the committed ones
+        run: git diff --exit-code -- README.md docs/data.js results/numbers/

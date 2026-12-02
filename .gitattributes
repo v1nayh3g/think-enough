@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.gif binary
+*.png binary
+*.pdf binary
+*.mp4 binary

@@ -1,0 +1,5 @@
+setting,planner,seeds,success,success_sd,J_episode,J_decision,sec_decision,rounds,miss_pct
+Reacher,"Controller, 0.3 s",3,51.33,3.06,89.09,12.71,0.27,4.86,0.47
+Reacher,Fixed 2 rounds,3,39.33,1.15,48.01,6.15,0.12,2.0,
+Reacher,Original default,3,56.0,6.93,114.69,70.51,1.63,,
+Reacher,"Time-out, 0.3 s",3,51.33,5.77,86.83,12.95,0.28,4.98,0.4

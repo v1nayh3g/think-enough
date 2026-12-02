@@ -1,0 +1,21 @@
+# The official CEM planner (cem.yaml) plus two ways to stop early.
+#   good_enough=null, deadline=null -> same as the official planner (fixed rounds)
+#   good_enough set                 -> stop when the plan stops improving
+#   deadline set                    -> stop when the next round would be late
+#   both set                        -> the controller
+_target_: planner.Controller
+model: ???
+batch_size: 1
+num_samples: 300
+var_scale: 1.0
+n_steps: 30            # most rounds allowed
+topk: 30
+device: "cuda"
+seed: ${seed}
+good_enough: 0.05      # stop if the plan improved by less than 5% ...
+window: 3              # ... over the last 3 rounds
+deadline: ${study.deadline}
+deadline_late: ${study.deadline_late}
+late_after: ${study.late_after}
+battery: ${study.battery}   # rule 3: total rounds per episode (moves_per_episode is set by run.py)
+borrow: 1                   # rule 3: a move may use up to borrow x its fair share

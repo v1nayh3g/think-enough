@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Enough: how much should a robot plan?</title>
+<meta name="description" content="A robot that plans with a world model can stop planning when the plan stops improving. Same success, about a quarter of the energy per move.">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="data.js"></script>
+<style>
+  :root {
+    --surf: #fcfcfb; --card: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --muted: #8a8984;
+    --grid: #e6e5e0; --blue: #2a78d6; --orange: #eb6834; --aqua: #1baf7a; --gray: #a8a7a2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surf: #121212; --card: #1a1a19; --ink: #f2f1ec; --ink2: #b9b8b2; --muted: #85847f;
+      --grid: #2d2d2b; --blue: #5b9bea; --orange: #f0824f; --aqua: #34c48f; --gray: #77766f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surf); color: var(--ink);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 22px 80px; }
+  h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 56px 0 10px; letter-spacing: -0.01em; }
+  p, li { color: var(--ink2); }
+  strong { color: var(--ink); }
+  a { color: var(--blue); }
+  .lede { font-size: 1.2rem; }
+  .hero { width: 100%; border-radius: 10px; border: 1px solid var(--grid); margin: 26px 0 8px; }
+  .cap { font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 0; }
+  .links a { text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 0.92rem;
+             border: 1px solid var(--grid); color: var(--ink); background: var(--card); }
+  .links a:hover { border-color: var(--blue); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 0; }
+  .fact { background: var(--card); border: 1px solid var(--grid); border-radius: 10px; padding: 16px; }
+  .fact b { display: block; font-size: 1.9rem; color: var(--ink); line-height: 1.1; }
+  .fact span { font-size: 0.9rem; color: var(--ink2); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 6px; }
+  .tabs button { font: inherit; font-size: 0.9rem; padding: 6px 13px; border-radius: 999px;
+                 border: 1px solid var(--grid); background: var(--card); color: var(--ink2); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--surf); border-color: var(--ink); }
+  #chart { width: 100%; height: 500px; }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: var(--ink2); font-size: 0.92rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 10px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink2); font-weight: 600; }
+  figure { margin: 18px 0 0; }
+  figure img { width: 100%; border-radius: 8px; border: 1px solid var(--grid); background: #fcfcfb; }
+  .catch { border-left: 3px solid var(--orange); padding: 2px 0 2px 16px; }
+  footer { margin-top: 64px; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 640px) { h1 { font-size: 1.8rem; } .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>How much should a robot think before it moves?</h1>
+  <p class="lede">A robot that plans with a world model imagines hundreds of possible futures before
+    every move, and always for the same fixed effort. We let it <strong>stop when the plan stops
+    improving, or when time runs out</strong>.</p>
+
+  <img class="hero" src="assets/hero.gif" alt="Animation: 16 real planning moves fill up round by round. Most moves stop improving long before round 30; the original planner keeps going anyway.">
+  <p class="cap">Real logged moves from the PushT robot. Blue is the planning that mattered; grey is spent anyway.</p>
+
+  <div class="links">
+    <a href="https://github.com/v1nayh3g/think-enough">Code on GitHub</a>
+    <a href="https://github.com/v1nayh3g/think-enough/blob/main/RESULTS.md">Every number</a>
+    <a href="https://github.com/lucas-maes/le-wm">LeWorldModel (the model we use)</a>
+  </div>
+
+  <h2>Three things we found</h2>
+  <div class="facts" id="facts"></div>
+
+  <h2>Up and to the left is better</h2>
+  <p>Every planner we compared, on each robot. Hover a dot for details; bars are the spread over
+    3 test seeds. The controller lands at the original planner's success for a fraction of the energy.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a setting"></div>
+  <div id="chart" role="img" aria-label="Scatter plot of success versus GPU energy per episode for each planner"></div>
+  <details><summary>Show the numbers as a table</summary><div id="table"></div></details>
+
+  <h2>Why it works: effort varies move to move</h2>
+  <p>Some moves are easy and settle in a few rounds; others need all 30. A fixed budget is too much
+    for the easy ones. The controller reads that from the plan itself, and also watches the clock.</p>
+  <figure><img src="assets/2_effort_varies.png" alt="Histograms: rounds each move really needed, PushT and TwoRoom"></figure>
+
+  <h2>The honest catch</h2>
+  <p class="catch">Under a fixed time limit, a plain time-out does about as well as the controller.
+    The controller only earns its place when there is something to adapt to: a fixed energy budget
+    per episode (it wins 4 of 4, by a small margin) or a device that changes under it. That is the
+    next step: an NVIDIA Jetson, with power modes and heat.</p>
+  <figure><img src="assets/6_battery.png" alt="Battery test: controller vs even split of a fixed budget"></figure>
+
+  <footer>
+    Laptop RTX 4070, GPU-only energy measured with Zeus/NVML, 50 episodes per run, design on seed 41,
+    test on seeds 42–44. Pretrained LeWM checkpoints, unchanged. This page is generated from
+    <code>results/*/summary.csv</code> by <code>figures/make_page.py</code>.
+  </footer>
+</main>
+
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R = window.RESULTS || [];
+
+// one look per planner family; colour follows the planner, never its rank
+function look(p) {
+  const slow = p.includes("0.6");                       // "deadline tightens" variants: hollow
+  if (p.startsWith("Original")) return { c: css("--ink"),    m: "circle",  name: "Original LeWM planner" };
+  if (p.startsWith("Controller")) return { c: css("--blue"), m: slow ? "circle-open" : "circle", name: p.replace("Controller", "Controller (ours)") };
+  if (p.startsWith("Time-out")) return { c: css("--orange"), m: slow ? "diamond-open" : "diamond", name: p };
+  if (p.startsWith("Fixed 2"))  return { c: css("--aqua"),   m: "square",  name: "Always 2 rounds" };
+  if (p.startsWith("Fixed 30")) return { c: css("--gray"),   m: "square-open", name: "Always 30 rounds" };
+  if (p.startsWith("Early"))    return { c: css("--gray"),   m: "triangle-up", name: "Early stop only (prior work)" };
+  return { c: css("--gray"), m: "x", name: p };
+}
+const NICE = { "PushT, 64 candidates": "PushT, harder", "TwoRoom, goal 50 steps": "TwoRoom, harder" };
+
+// head-to-head settings: any experiment that ran the original planner
+const tabs = [...new Map(R.filter(r => r.planner === "Original default")
+  .map(r => [r.experiment + "|" + r.setting, r])).values()];
+
+function rowsFor(t) {
+  return R.filter(r => r.experiment === t.experiment && r.setting === t.setting);
+}
+
+function draw(t) {
+  const rows = rowsFor(t);
+  const traces = rows.map(r => {
+    const L = look(r.planner);
+    const ours = r.planner.startsWith("Controller") && !r.planner.includes("0.6");
+    return {
+      x: [r.J_episode], y: [r.success], name: L.name, mode: "markers", type: "scatter",
+      error_y: { type: "data", array: [r.success_sd || 0], color: L.c, thickness: 1.5, width: 0 },
+      marker: { color: L.c, symbol: L.m, size: ours ? 17 : 12, line: { color: css("--surf"), width: 2 } },
+      hovertemplate: `<b>${L.name}</b><br>${r.success.toFixed(0)}% solved (± ${(r.success_sd || 0).toFixed(0)})` +
+        `<br>${r.J_episode.toFixed(0)} J per episode<br>${(r.J_decision || 0).toFixed(1)} J per move` +
+        (r.rounds ? `<br>${r.rounds.toFixed(1)} rounds per move` : "") + "<extra></extra>",
+    };
+  });
+  const ax = { gridcolor: css("--grid"), zerolinecolor: css("--grid"), linecolor: css("--grid"),
+               tickfont: { color: css("--ink2") }, titlefont: { color: css("--ink2") } };
+  Plotly.react("chart", traces, {
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "system-ui, sans-serif", color: css("--ink2"), size: 13 },
+    margin: { l: 56, r: 10, t: 10, b: 10 },
+    xaxis: { ...ax, type: "log", tickvals: [10, 20, 50, 100, 200, 500, 1000],
+             title: { text: "GPU energy per episode (J, log scale)  →  less is better", standoff: 8 } },
+    yaxis: { ...ax, title: { text: "episodes solved (%)" } },
+    legend: { orientation: "h", x: 0, y: -0.14, yanchor: "top", font: { size: 12 } },
+    hoverlabel: { bgcolor: css("--card"), bordercolor: css("--grid"), font: { color: css("--ink") } },
+  }, { displayModeBar: false, responsive: true });
+
+  document.getElementById("table").innerHTML =
+    "<table><tr><th>Planner</th><th>Solved %</th><th>± sd</th><th>J / episode</th><th>J / move</th></tr>" +
+    rows.map(r => `<tr><td>${look(r.planner).name}</td><td>${r.success.toFixed(0)}</td>` +
+      `<td>${(r.success_sd || 0).toFixed(0)}</td><td>${r.J_episode.toFixed(0)}</td>` +
+      `<td>${(r.J_decision || 0).toFixed(1)}</td></tr>`).join("") + "</table>";
+}
+
+const tabBox = document.getElementById("tabs");
+tabs.forEach((t, i) => {
+  const b = document.createElement("button");
+  b.textContent = NICE[t.setting] || t.setting;
+  b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => { [...tabBox.children].forEach(c => c.setAttribute("aria-pressed", c === b)); current = t; draw(t); };
+  tabBox.appendChild(b);
+});
+let current = tabs[0];
+if (current) draw(current);
+// colours are read from CSS at draw time, so redraw when light/dark mode changes
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => current && draw(current));
+
+// the three headline facts, computed from the same data
+const get = (s, p) => R.find(r => r.experiment === "4_final_test" && r.setting === s && r.planner === p);
+const o = get("PushT", "Original default"), c = get("PushT", "Controller, 0.3 s");
+const bat = R.filter(r => r.experiment === "6_battery");
+const wins = [...new Set(bat.map(r => r.setting + r.planner.split(",")[0]))].filter(k => {
+  const ctl = bat.find(r => r.setting + r.planner.split(",")[0] === k && r.planner.includes("controller"));
+  const evn = bat.find(r => r.setting + r.planner.split(",")[0] === k && r.planner.includes("even"));
+  return ctl && evn && ctl.success > evn.success;
+}).length;
+const facts = [];
+if (o && c) facts.push([`${(o.J_decision / c.J_decision).toFixed(1)}× less`,
+  `energy per move on PushT (${o.J_decision.toFixed(0)} → ${c.J_decision.toFixed(0)} J), at ${c.success.toFixed(0)}% vs ${o.success.toFixed(0)}% solved`]);
+const N = window.NUMBERS || {};
+if (N.FixPushTEvery) facts.push([`${N.FixPushTEvery}% → ${N.FixPushTClosest}%`,
+  "PushT success when re-planning every move, after one change: score a plan by its closest point to the goal"]);
+if (bat.length) facts.push([`${wins} of ${bat.length / 2}`,
+  `fixed-budget tests where spending it wisely beats an even split (by ${N.BatGainMin}–${N.BatGainMax} points)`]);
+document.getElementById("facts").innerHTML =
+  facts.map(([b, s]) => `<div class="fact"><b>${b}</b><span>${s}</span></div>`).join("");
+</script>
+</body>
+</html>

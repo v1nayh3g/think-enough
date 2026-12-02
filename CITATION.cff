@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "Think Enough: resource-aware planning for robot world models"
+type: software
+authors:
+  - name: Vinay
+    affiliation: San Diego State University
+license: MIT
+version: 0.1.0
+date-released: 2026-12-02
+repository-code: "https://github.com/v1nayh3g/think-enough"
+keywords: [world models, planning, CEM, energy, embedded systems, robotics]
+references:
+  - type: article
+    title: "LeWorldModel"
+    authors: [{family-names: Maes, given-names: Lucas}]
+    identifiers: [{type: other, value: "arXiv:2603.19312"}]

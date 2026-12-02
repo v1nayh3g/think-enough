@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# hydra run folders
+outputs/
+multirun/
+# quick test runs
+results/scratch/*.csv
+results/scratch/*.jsonl
+results/scratch/*.log
+# data and weights are downloaded, never committed
+*.h5
+*.ckpt
+*.bin
+.env

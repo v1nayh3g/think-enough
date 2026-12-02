@@ -1,0 +1,8 @@
+solver,samples,iters,topk,horizon,receding,amp,cost_any_step,seed,episodes,predictor_calls,success,decisions,sec_per_decision,J_per_decision,tol,deadline,deadline_late,late_after,rounds_mean,miss_pct
+CEMSolver,300,30,30,5,5,False,False,41,50,45000,72.0,65,1.1815149646153889,88.15152307692289,,,,,,
+CEMSolver,300,30,30,5,1,False,False,41,50,45000,62.0,314,1.187037294267478,88.70749681528582,,,,,,
+EarlyStopCEMSolver,300,30,30,5,1,False,True,41,50,45000,90.0,140,1.1918330535714632,89.32238571428545,,,,,30.0,
+EarlyStopCEMSolver,300,1,30,5,1,False,True,41,50,1500,88.0,192,0.05382350312493145,3.8894427083335663,,,,,1.0,
+EarlyStopCEMSolver,300,2,30,5,1,False,True,41,50,3000,92.0,158,0.09157431392410631,6.724341772151875,,,,,2.0,
+EarlyStopCEMSolver,300,5,30,5,1,False,True,41,50,7500,94.0,133,0.206472477443469,15.617541353384565,,,,,5.0,
+EarlyStopCEMSolver,300,10,30,5,1,False,True,41,50,15000,94.0,133,0.4026022323310293,30.4177368421062,,,,,10.0,

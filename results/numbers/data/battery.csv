@@ -1,0 +1,5 @@
+task,budget,J_ctrl,J_even,succ_ctrl,succ_even,per_move,label
+PushT,20,20.51,21.75,70.0,64.0,2,PushT 2 rounds per move
+PushT,30,23.87,25.53,77.33,74.0,3,PushT 3 rounds per move
+TwoRoom,40,59.51,60.46,66.67,62.67,2,TwoRoom 2 rounds per move
+TwoRoom,60,77.02,80.22,68.0,64.67,3,TwoRoom 3 rounds per move

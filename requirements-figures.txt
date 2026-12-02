@@ -1,0 +1,6 @@
+# Enough to rebuild every figure, number and the project page from results/ (no GPU, no model).
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+pillow
+pytest

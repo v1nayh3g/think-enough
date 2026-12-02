@@ -1,0 +1,4 @@
+setting,planner,seeds,success,success_sd,J_episode,J_decision,sec_decision,rounds,miss_pct
+PushT,"Controller, 0.3 s",3,91.33,2.31,55.46,12.2,0.28,4.74,2.93
+PushT,Fixed 7 rounds,3,90.67,4.62,81.77,18.02,0.42,7.0,100.0
+PushT,"Time-out, 0.3 s",3,93.33,1.15,54.16,12.44,0.28,4.81,2.75

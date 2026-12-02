@@ -1,0 +1,594 @@
+[2026-11-28 23:36:34,297][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:36:59[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:36:59,928][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:37:00,417][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:37:00,954][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:37:02[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:37:02[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:37:03,238][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:37:03,250][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:37:03,251][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:37:03,251][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:37:03,252][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1869611 valid starting points found for evaluation.
+[  85935  137038  155143  258654  299460  370946  407676  414641  513782
+  595618  647193  779515  783951  788666  791230  817694  905809  989844
+ 1007194 1175664 1183657 1201892 1367126 1391100 1409269 1451816 1550597
+ 1560160 1564152 1575374 1652799 1689764 1707440 1784583 1790848 1815466
+ 1818390 1931310 1936531 1954677 1984324 2011126 2157922 2164089 2166688
+ 2180676 2226669 2274470 2275519 2303016]
+[2026-11-28 23:37:52,063][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 4.5443 seconds
+CEM solve time: 3.1079 seconds
+CEM solve time: 2.9810 seconds
+CEM solve time: 3.7809 seconds
+CEM solve time: 3.6121 seconds
+CEM solve time: 3.3879 seconds
+CEM solve time: 2.6500 seconds
+CEM solve time: 1.7375 seconds
+CEM solve time: 1.1093 seconds
+CEM solve time: 1.0549 seconds
+{'success_rate': 72.0, 'episode_successes': array([ True,  True, False,  True,  True,  True, False, False, False,
+        True, False,  True,  True,  True,  True,  True, False, False,
+        True,  True, False,  True,  True,  True,  True,  True,  True,
+        True,  True,  True, False,  True,  True, False,  True,  True,
+        True, False, False, False,  True, False,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 64, 'iters': 2, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 640, 'success': 72.0, 'decisions': 326, 'sec_per_decision': 0.08580649049088082, 'J_per_decision': 3.319512269938539, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-28 23:39:12,906][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:39:16[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:39:16,969][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:39:17,015][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:39:17,099][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:39:18[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:39:18[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:39:18,832][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:39:18,851][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:39:18,851][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:39:18,851][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:39:18,851][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1869611 valid starting points found for evaluation.
+[  85935  137038  155143  258654  299460  370946  407676  414641  513782
+  595618  647193  779515  783951  788666  791230  817694  905809  989844
+ 1007194 1175664 1183657 1201892 1367126 1391100 1409269 1451816 1550597
+ 1560160 1564152 1575374 1652799 1689764 1707440 1784583 1790848 1815466
+ 1818390 1931310 1936531 1954677 1984324 2011126 2157922 2164089 2166688
+ 2180676 2226669 2274470 2275519 2303016]
+[2026-11-28 23:40:05,995][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 4.1152 seconds
+CEM solve time: 3.5569 seconds
+CEM solve time: 3.4357 seconds
+CEM solve time: 2.9328 seconds
+CEM solve time: 2.7581 seconds
+CEM solve time: 2.2058 seconds
+CEM solve time: 1.9034 seconds
+CEM solve time: 1.2120 seconds
+CEM solve time: 1.1819 seconds
+CEM solve time: 0.9942 seconds
+{'success_rate': 70.0, 'episode_successes': array([False,  True, False,  True,  True,  True, False, False, False,
+        True, False,  True,  True,  True,  True,  True, False, False,
+        True,  True,  True,  True,  True,  True,  True,  True, False,
+        True,  True,  True, False,  True,  True, False,  True,  True,
+        True, False, False, False,  True, False,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 32, 'iters': 2, 'topk': 16, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 320, 'success': 70.0, 'decisions': 338, 'sec_per_decision': 0.07188940650890939, 'J_per_decision': 2.3176153846148444, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-28 23:41:10,138][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:41:13[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:41:13,297][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:41:13,337][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:41:13,395][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:41:14[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:41:14[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:41:14,702][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:41:14,712][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:41:14,719][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:41:14,719][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:41:14,719][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1402587 valid starting points found for evaluation.
+[  88609  137775  157188  265057  310129  375468  411566  418283  513843
+  598207  645424  778453  782750  787169  790185  818287  909383  996446
+ 1013155 1186896 1195575 1213127 1372202 1394978 1411287 1450218 1548729
+ 1557801 1561698 1573873 1650484 1684827 1700352 1780449 1786055 1810304
+ 1813618 1927737 1936434 1956136 1985012 2009827 2155745 2161904 2164650
+ 2176900 2222182 2265586 2266453 2297371]
+[2026-11-28 23:41:49,405][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 4.9562 seconds
+CEM solve time: 4.5265 seconds
+CEM solve time: 4.4603 seconds
+CEM solve time: 4.2738 seconds
+CEM solve time: 3.8132 seconds
+CEM solve time: 3.3380 seconds
+CEM solve time: 2.9744 seconds
+CEM solve time: 2.8053 seconds
+CEM solve time: 2.5740 seconds
+CEM solve time: 2.5749 seconds
+CEM solve time: 2.2738 seconds
+CEM solve time: 2.2368 seconds
+CEM solve time: 2.2966 seconds
+CEM solve time: 2.3150 seconds
+CEM solve time: 2.2699 seconds
+CEM solve time: 2.2856 seconds
+CEM solve time: 2.2734 seconds
+CEM solve time: 2.2781 seconds
+CEM solve time: 2.2615 seconds
+CEM solve time: 2.2999 seconds
+{'success_rate': 50.0, 'episode_successes': array([False, False,  True,  True,  True, False, False, False, False,
+       False,  True, False,  True,  True,  True, False, False,  True,
+       False, False,  True, False, False,  True, False, False, False,
+        True,  True, False,  True,  True,  True,  True,  True,  True,
+        True, False, False, False,  True,  True,  True,  True, False,
+        True, False, False,  True, False]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 50, 'eval_budget': 100, 'solver': 'EarlyStopCEMSolver', 'samples': 300, 'iters': 2, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 3000, 'success': 50.0, 'decisions': 645, 'sec_per_decision': 0.09159445968991715, 'J_per_decision': 7.566331782945352, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-28 23:43:47,000][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:43:50[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:43:50,068][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:43:50,110][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:43:50,195][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:43:51[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:43:51[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:43:51,454][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:43:51,479][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:43:51,479][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:43:51,479][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:43:51,479][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1869611 valid starting points found for evaluation.
+[  85935  137038  155143  258654  299460  370946  407676  414641  513782
+  595618  647193  779515  783951  788666  791230  817694  905809  989844
+ 1007194 1175664 1183657 1201892 1367126 1391100 1409269 1451816 1550597
+ 1560160 1564152 1575374 1652799 1689764 1707440 1784583 1790848 1815466
+ 1818390 1931310 1936531 1954677 1984324 2011126 2157922 2164089 2166688
+ 2180676 2226669 2274470 2275519 2303016]
+[2026-11-28 23:44:27,612][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 42.6852 seconds
+CEM solve time: 36.1291 seconds
+CEM solve time: 34.4267 seconds
+CEM solve time: 17.4218 seconds
+CEM solve time: 6.8452 seconds
+CEM solve time: 4.5083 seconds
+CEM solve time: 2.2115 seconds
+CEM solve time: 1.5268 seconds
+CEM solve time: 0.8238 seconds
+CEM solve time: 0.7450 seconds
+{'success_rate': 98.0, 'episode_successes': array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True, False,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 64, 'iters': 30, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 9600, 'success': 98.0, 'decisions': 178, 'sec_per_decision': 0.8276442477526667, 'J_per_decision': 41.521039325841365, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
+[2026-11-28 23:47:32,482][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:47:35[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:47:35,525][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:47:35,573][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:47:35,634][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:47:36[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:47:36[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:47:36,876][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:47:36,888][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:47:36,888][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:47:36,888][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:47:36,888][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1869611 valid starting points found for evaluation.
+[  85935  137038  155143  258654  299460  370946  407676  414641  513782
+  595618  647193  779515  783951  788666  791230  817694  905809  989844
+ 1007194 1175664 1183657 1201892 1367126 1391100 1409269 1451816 1550597
+ 1560160 1564152 1575374 1652799 1689764 1707440 1784583 1790848 1815466
+ 1818390 1931310 1936531 1954677 1984324 2011126 2157922 2164089 2166688
+ 2180676 2226669 2274470 2275519 2303016]
+[2026-11-28 23:48:08,873][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 38.0227 seconds
+CEM solve time: 33.9684 seconds
+CEM solve time: 28.4678 seconds
+CEM solve time: 19.7292 seconds
+CEM solve time: 11.7071 seconds
+CEM solve time: 7.3138 seconds
+CEM solve time: 5.2537 seconds
+CEM solve time: 4.7327 seconds
+CEM solve time: 4.7463 seconds
+CEM solve time: 4.9989 seconds
+{'success_rate': 88.0, 'episode_successes': array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True, False,  True,  True,
+        True,  True,  True,  True,  True, False,  True,  True, False,
+        True,  True, False,  True,  True,  True,  True,  True,  True,
+        True,  True, False,  True,  True,  True,  True,  True,  True,
+        True,  True,  True, False,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 32, 'iters': 30, 'topk': 16, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 4800, 'success': 88.0, 'decisions': 213, 'sec_per_decision': 0.7462011460094475, 'J_per_decision': 20.48346478873241, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
+[2026-11-28 23:51:27,087][datasets][INFO] - JAX version 0.6.2 available.
+[32m23:51:30[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-28 23:51:30,467][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:51:30,527][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[2026-11-28 23:51:30,606][root][INFO] - Cached 'state' from '~\.stable-wm\datasets\pusht_expert_train.h5'
+[32m23:51:31[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\pusht_lewm...[0m
+[32m23:51:31[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-28 23:51:31,878][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-28 23:51:31,891][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-28 23:51:31,896][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-28 23:51:31,896][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-28 23:51:31,896][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+1402587 valid starting points found for evaluation.
+[  88609  137775  157188  265057  310129  375468  411566  418283  513843
+  598207  645424  778453  782750  787169  790185  818287  909383  996446
+ 1013155 1186896 1195575 1213127 1372202 1394978 1411287 1450218 1548729
+ 1557801 1561698 1573873 1650484 1684827 1700352 1780449 1786055 1810304
+ 1813618 1927737 1936434 1956136 1985012 2009827 2155745 2161904 2164650
+ 2176900 2222182 2265586 2266453 2297371]
+[2026-11-28 23:52:11,922][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:174: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `reset` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 59.4029 seconds
+CEM solve time: 58.4017 seconds
+CEM solve time: 57.1994 seconds
+CEM solve time: 50.1692 seconds
+CEM solve time: 45.1915 seconds
+CEM solve time: 39.4542 seconds
+CEM solve time: 33.3989 seconds
+CEM solve time: 29.8200 seconds
+CEM solve time: 27.5112 seconds
+CEM solve time: 27.3834 seconds
+CEM solve time: 27.5095 seconds
+CEM solve time: 27.5362 seconds
+CEM solve time: 26.2990 seconds
+CEM solve time: 25.1054 seconds
+CEM solve time: 25.0624 seconds
+CEM solve time: 25.0948 seconds
+CEM solve time: 24.9481 seconds
+CEM solve time: 25.2202 seconds
+CEM solve time: 25.0817 seconds
+CEM solve time: 25.1057 seconds
+{'success_rate': 57.99999999999999, 'episode_successes': array([ True, False,  True,  True,  True,  True, False, False, False,
+       False,  True,  True,  True,  True,  True, False,  True,  True,
+        True,  True,  True, False,  True,  True, False, False, False,
+        True,  True, False,  True,  True,  True,  True, False,  True,
+       False, False, False, False,  True,  True,  True, False, False,
+        True, False, False,  True, False]), 'seeds': None}
+BUDGET STUDY: {'task': 'pusht_lewm', 'goal_offset': 50, 'eval_budget': 100, 'solver': 'EarlyStopCEMSolver', 'samples': 300, 'iters': 30, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 45000, 'success': 57.99999999999999, 'decisions': 574, 'sec_per_decision': 1.193184330313556, 'J_per_decision': 91.42027874564458, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
+[2026-11-29 00:04:33,375][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:04:36[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:04:36,565][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:04:36,759][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:04:37[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:04:37[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:04:37,553][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:04:37,565][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:04:37,565][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:04:37,572][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:04:37,572][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+670809 valid starting points found for evaluation.
+[ 33304  53929  60908 101311 116146 145255 159871 162659 202666 234349
+ 255675 307666 309482 311282 312207 322373 356326 388657 395511 461181
+ 464198 471113 537607 547219 554841 572644 611727 615619 617053 621541
+ 652292 667691 674761 704773 707399 716850 717972 761740 763456 770140
+ 782105 793277 851100 853552 854632 860607 878656 898044 898425 908276]
+[2026-11-29 00:04:43,020][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 3.4655 seconds
+CEM solve time: 2.7752 seconds
+CEM solve time: 2.4003 seconds
+CEM solve time: 1.6511 seconds
+CEM solve time: 1.3758 seconds
+CEM solve time: 1.1996 seconds
+CEM solve time: 0.9815 seconds
+CEM solve time: 1.0844 seconds
+CEM solve time: 0.9242 seconds
+CEM solve time: 0.8545 seconds
+{'success_rate': 76.0, 'episode_successes': array([False, False,  True,  True,  True,  True,  True,  True, False,
+        True, False, False,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+       False, False,  True,  True,  True,  True, False,  True, False,
+        True,  True,  True,  True,  True, False,  True,  True, False,
+        True,  True, False,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 64, 'iters': 2, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 640, 'success': 76.0, 'decisions': 253, 'sec_per_decision': 0.06605446047419701, 'J_per_decision': 3.644154150198166, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-29 00:05:43,461][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:05:46[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:05:46,465][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:05:46,481][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:05:46[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:05:46[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:05:47,059][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:05:47,070][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:05:47,070][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:05:47,070][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:05:47,070][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+670809 valid starting points found for evaluation.
+[ 33304  53929  60908 101311 116146 145255 159871 162659 202666 234349
+ 255675 307666 309482 311282 312207 322373 356326 388657 395511 461181
+ 464198 471113 537607 547219 554841 572644 611727 615619 617053 621541
+ 652292 667691 674761 704773 707399 716850 717972 761740 763456 770140
+ 782105 793277 851100 853552 854632 860607 878656 898044 898425 908276]
+[2026-11-29 00:05:52,349][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 3.7141 seconds
+CEM solve time: 2.5697 seconds
+CEM solve time: 2.2866 seconds
+CEM solve time: 1.9688 seconds
+CEM solve time: 1.7949 seconds
+CEM solve time: 1.4422 seconds
+CEM solve time: 1.0672 seconds
+CEM solve time: 0.9753 seconds
+CEM solve time: 0.9332 seconds
+CEM solve time: 0.8853 seconds
+{'success_rate': 74.0, 'episode_successes': array([False,  True,  True,  True,  True,  True,  True,  True, False,
+        True, False, False,  True,  True,  True,  True,  True, False,
+        True,  True,  True,  True,  True,  True, False,  True,  True,
+       False, False,  True, False,  True,  True, False,  True,  True,
+        True,  True,  True,  True,  True, False,  True,  True, False,
+        True,  True, False,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 32, 'iters': 2, 'topk': 16, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 320, 'success': 74.0, 'decisions': 263, 'sec_per_decision': 0.06704045133073168, 'J_per_decision': 2.7373688212934946, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-29 00:06:53,851][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:06:56[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:06:56,880][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:06:56,885][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:06:57[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:06:57[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:06:57,454][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:06:57,460][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:06:57,460][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:06:57,467][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:06:57,467][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+421752 valid starting points found for evaluation.
+[ 33471  54114  61370 102069 116449 145590 160171 162891 203035 234836
+ 255829 308008 309787 311670 312494 322824 356669 388864 395792 461588
+ 464634 471415 537890 547322 554971 572684 611982 615926 617401 621950
+ 652788 668302 675213 705315 707865 717348 718433 762228 764041 770665
+ 782690 794002 851637 853999 855083 860898 878830 898099 898482 908290]
+[2026-11-29 00:07:02,993][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 4.7273 seconds
+CEM solve time: 4.3924 seconds
+CEM solve time: 3.5513 seconds
+CEM solve time: 3.0337 seconds
+CEM solve time: 2.5268 seconds
+CEM solve time: 2.0301 seconds
+CEM solve time: 2.0602 seconds
+CEM solve time: 1.9088 seconds
+CEM solve time: 1.7578 seconds
+CEM solve time: 1.8721 seconds
+CEM solve time: 1.9692 seconds
+CEM solve time: 1.5881 seconds
+CEM solve time: 1.6438 seconds
+CEM solve time: 1.6039 seconds
+CEM solve time: 1.6299 seconds
+CEM solve time: 1.5876 seconds
+CEM solve time: 1.5938 seconds
+CEM solve time: 1.7579 seconds
+CEM solve time: 1.6058 seconds
+CEM solve time: 1.6849 seconds
+{'success_rate': 64.0, 'episode_successes': array([ True,  True,  True,  True, False, False,  True, False,  True,
+        True, False,  True, False, False,  True,  True, False,  True,
+        True,  True, False,  True,  True, False,  True,  True, False,
+        True,  True,  True,  True, False, False, False,  True,  True,
+        True, False,  True,  True, False,  True, False, False,  True,
+        True, False,  True,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 50, 'eval_budget': 100, 'solver': 'EarlyStopCEMSolver', 'samples': 300, 'iters': 2, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 3000, 'success': 64.0, 'decisions': 477, 'sec_per_decision': 0.09334563249470133, 'J_per_decision': 7.778719077568181, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 2.0, 'miss_pct': None}
+[2026-11-29 00:08:53,922][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:08:56[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:08:56,784][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:08:56,793][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:08:57[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:08:57[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:08:57,634][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:08:57,643][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:08:57,644][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:08:57,646][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:08:57,646][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+670809 valid starting points found for evaluation.
+[ 33304  53929  60908 101311 116146 145255 159871 162659 202666 234349
+ 255675 307666 309482 311282 312207 322373 356326 388657 395511 461181
+ 464198 471113 537607 547219 554841 572644 611727 615619 617053 621541
+ 652292 667691 674761 704773 707399 716850 717972 761740 763456 770140
+ 782105 793277 851100 853552 854632 860607 878656 898044 898425 908276]
+[2026-11-29 00:09:02,855][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 37.3997 seconds
+CEM solve time: 24.0450 seconds
+CEM solve time: 15.6217 seconds
+CEM solve time: 12.3378 seconds
+CEM solve time: 11.7925 seconds
+CEM solve time: 11.0838 seconds
+CEM solve time: 10.0835 seconds
+CEM solve time: 9.3729 seconds
+CEM solve time: 8.5263 seconds
+CEM solve time: 8.1458 seconds
+{'success_rate': 78.0, 'episode_successes': array([False, False,  True,  True,  True,  True,  True,  True,  True,
+        True, False, False,  True,  True,  True,  True,  True, False,
+        True,  True,  True, False,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True, False,  True,  True,
+        True,  True,  True,  True, False, False,  True,  True, False,
+        True,  True, False,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 64, 'iters': 30, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 9600, 'success': 78.0, 'decisions': 204, 'sec_per_decision': 0.7275425328431689, 'J_per_decision': 41.938289215686666, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
+[2026-11-29 00:12:13,227][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:12:16[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:12:16,330][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:12:16,337][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:12:16[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:12:16[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:12:16,900][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:12:16,912][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:12:16,912][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:12:16,917][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:12:16,917][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+670809 valid starting points found for evaluation.
+[ 33304  53929  60908 101311 116146 145255 159871 162659 202666 234349
+ 255675 307666 309482 311282 312207 322373 356326 388657 395511 461181
+ 464198 471113 537607 547219 554841 572644 611727 615619 617053 621541
+ 652292 667691 674761 704773 707399 716850 717972 761740 763456 770140
+ 782105 793277 851100 853552 854632 860607 878656 898044 898425 908276]
+[2026-11-29 00:12:22,171][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 36.9465 seconds
+CEM solve time: 26.5735 seconds
+CEM solve time: 17.3428 seconds
+CEM solve time: 12.9434 seconds
+CEM solve time: 10.7174 seconds
+CEM solve time: 11.0409 seconds
+CEM solve time: 10.9255 seconds
+CEM solve time: 11.3982 seconds
+CEM solve time: 11.3700 seconds
+CEM solve time: 11.9042 seconds
+{'success_rate': 72.0, 'episode_successes': array([False, False, False,  True,  True,  True,  True,  True, False,
+        True, False, False,  True,  True,  True, False,  True, False,
+        True,  True,  True, False,  True,  True,  True,  True,  True,
+        True, False,  True,  True,  True,  True, False,  True,  True,
+        True,  True,  True,  True,  True, False,  True,  True, False,
+        True,  True, False,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 25, 'eval_budget': 50, 'solver': 'EarlyStopCEMSolver', 'samples': 32, 'iters': 30, 'topk': 16, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 4800, 'success': 72.0, 'decisions': 219, 'sec_per_decision': 0.7359057885845038, 'J_per_decision': 20.73466210045584, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
+[2026-11-29 00:15:45,324][datasets][INFO] - JAX version 0.6.2 available.
+[32m00:15:48[0m | [1mINFO [0m | [36matomic_chec~[0m| [1m[atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)[0m
+[2026-11-29 00:15:48,136][root][INFO] - Cached 'action' from '~\.stable-wm\datasets\tworoom.h5'
+[2026-11-29 00:15:48,148][root][INFO] - Cached 'proprio' from '~\.stable-wm\datasets\tworoom.h5'
+[32m00:15:48[0m | [1mINFO [0m | [36mutils.py    [0m| [1mLoading checkpoint from folder ~\.stable-wm\checkpoints\tworoom_lewm...[0m
+[32m00:15:48[0m | [1mINFO [0m | [36mutils.py    [0m| [1mCreated ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}[0m
+~\miniforge3\envs\lewm\lib\site-packages\torch\nn\modules\module.py:1329: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+[2026-11-29 00:15:48,955][zeus.device.gpu.nvidia][INFO] - pynvml is available and initialized.
+[2026-11-29 00:15:48,978][zeus.device.cpu.emi][INFO] - EMI is available: found a RAPL package channel on '\\?\acpi#genuineintel_-_intel64_family_6_model_183_-_intel(r)_core(tm)_i7-14700hx#0#{45bd8344-7ed6-49cf-a440-c276c933b053}'.
+[2026-11-29 00:15:48,978][zeus.device.cpu.emi][INFO] - Initialized EMI CPU 0: PKG channel=0, DRAM channel=1
+[2026-11-29 00:15:48,978][zeus.monitor.energy][INFO] - Monitoring GPU indices [0].
+[2026-11-29 00:15:48,978][zeus.monitor.energy][INFO] - Monitoring CPU indices []
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+421752 valid starting points found for evaluation.
+[ 33471  54114  61370 102069 116449 145590 160171 162891 203035 234836
+ 255829 308008 309787 311670 312494 322824 356669 388864 395792 461588
+ 464634 471415 537890 547322 554971 572684 611982 615926 617401 621950
+ 652788 668302 675213 705315 707865 717348 718433 762228 764041 770665
+ 782690 794002 851637 853999 855083 860898 878830 898099 898482 908290]
+[2026-11-29 00:15:54,332][zeus.utils.framework][INFO] - PyTorch with CUDA support is available.
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:146: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\spaces\box.py:486: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+~\miniforge3\envs\lewm\lib\site-packages\gymnasium\utils\passive_env_checker.py:243: UserWarning: [33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.[0m
+  logger.warn(
+CEM solve time: 58.7370 seconds
+CEM solve time: 47.6480 seconds
+CEM solve time: 41.6905 seconds
+CEM solve time: 33.5252 seconds
+CEM solve time: 29.9069 seconds
+CEM solve time: 26.2004 seconds
+CEM solve time: 22.5904 seconds
+CEM solve time: 22.5672 seconds
+CEM solve time: 21.4924 seconds
+CEM solve time: 20.2761 seconds
+CEM solve time: 19.0156 seconds
+CEM solve time: 19.0341 seconds
+CEM solve time: 15.4701 seconds
+CEM solve time: 15.5369 seconds
+CEM solve time: 14.3492 seconds
+CEM solve time: 14.3313 seconds
+CEM solve time: 10.7042 seconds
+CEM solve time: 10.8038 seconds
+CEM solve time: 10.7377 seconds
+CEM solve time: 10.7212 seconds
+{'success_rate': 84.0, 'episode_successes': array([ True,  True,  True,  True, False, False, False,  True,  True,
+        True, False,  True,  True,  True,  True,  True, False,  True,
+        True,  True,  True,  True,  True, False,  True,  True, False,
+        True,  True,  True,  True,  True,  True, False,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'seeds': None}
+BUDGET STUDY: {'task': 'tworoom_lewm', 'goal_offset': 50, 'eval_budget': 100, 'solver': 'EarlyStopCEMSolver', 'samples': 300, 'iters': 30, 'topk': 30, 'horizon': 5, 'receding': 1, 'amp': False, 'cost_any_step': True, 'seed': 41, 'episodes': 50, 'predictor_calls': 45000, 'success': 84.0, 'decisions': 391, 'sec_per_decision': 1.1901753631712886, 'J_per_decision': 91.64561892583158, 'tol': None, 'deadline': None, 'deadline_late': None, 'late_after': None, 'rounds_mean': 30.0, 'miss_pct': None}
