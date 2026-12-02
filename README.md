@@ -12,7 +12,8 @@ or when time runs out**. Same success, about a quarter of the energy per move.
 original planner spends anyway. Made by `figures/make_hero.py` from `results/2_effort/`.</sub>
 
 **[Project page with interactive results](https://v1nayh3g.github.io/think-enough/)** ·
-**[Every number](RESULTS.md)** · **[What's next](ROADMAP.md)**
+**[Every number](RESULTS.md)** · **[Data on Hugging Face](https://huggingface.co/datasets/v1nayh3g/think-enough-results)** ·
+**[What's next](ROADMAP.md)**
 
 ## What we found
 
